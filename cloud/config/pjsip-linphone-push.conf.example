@@ -1,0 +1,39 @@
+; Copy to pjsip-linphone-push.conf and replace YOUR_CLOUD_IP and voip.yourdomain.com.
+; Outbound-only encrypted route to a free sip.linphone.org account for iOS Push wakeup.
+; No inbound identify, registration, auth, or cellular dialplan access.
+[transport-linphone-outbound]
+type=transport
+protocol=tls
+bind=0.0.0.0:5063
+method=tlsv1_2
+cert_file=/etc/asterisk/tls/server.crt
+priv_key_file=/etc/asterisk/tls/server.key
+ca_list_file=/etc/asterisk/tls/ca-certificates.crt
+verify_server=yes
+verify_client=no
+require_client_cert=no
+allow_reload=yes
+external_signaling_address=YOUR_CLOUD_IP
+external_media_address=YOUR_CLOUD_IP
+
+[linphone-push]
+type=endpoint
+transport=transport-linphone-outbound
+; Optional DNS SRV secondary proxy; switch/remove if primary sip.linphone.org is reachable.
+outbound_proxy=sip:sip12.linphone.org:5061\;transport=tls\;lr
+context=from-linphone-push-reject
+disallow=all
+allow=ulaw,alaw
+direct_media=no
+media_address=YOUR_CLOUD_IP
+bind_rtp_to_media_address=yes
+media_encryption=sdes
+media_encryption_optimistic=no
+rtp_symmetric=yes
+force_rport=yes
+; Inherit the actual inbound cellular caller number; no fixed From user.
+from_domain=voip.yourdomain.com
+callerid=SIM bridge <2001>
+send_pai=yes
+rtp_timeout=45
+rtp_timeout_hold=180

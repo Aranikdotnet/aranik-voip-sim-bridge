@@ -1,0 +1,67 @@
+; Copy to sip.conf and replace placeholder secrets before building the gateway image.
+; UDP 5060 is intended for private LAN/WireGuard use only; never expose it publicly.
+[general]
+udpbindaddr=0.0.0.0:5060
+transport=udp
+allowguest=no
+srvlookup=yes
+language=en
+context=from-sip
+
+disallow=all
+allow=alaw
+allow=ulaw
+
+[1001]
+type=friend
+host=dynamic
+secret=YOUR_SIP_1001_PASSWORD
+context=from-sip
+callerid="Local Test" <1001>
+disallow=all
+allow=alaw
+allow=ulaw
+nat=force_rport,comedia
+qualify=yes
+directmedia=no
+dtmfmode=rfc2833
+; Loopback only by default
+deny=0.0.0.0/0.0.0.0
+permit=127.0.0.1/255.255.255.255
+
+[1002]
+type=friend
+host=dynamic
+secret=YOUR_SIP_1002_PASSWORD
+context=from-sip
+callerid="LAN Phone" <1002>
+transport=udp
+disallow=all
+allow=alaw
+allow=ulaw
+nat=force_rport,comedia
+qualify=yes
+directmedia=no
+dtmfmode=rfc2833
+; Adjust to match your local LAN subnet
+deny=0.0.0.0/0.0.0.0
+permit=192.168.1.0/255.255.255.0
+
+[cloud-vpn]
+type=peer
+host=10.77.60.1
+port=5060
+context=from-cloud-vpn
+transport=udp
+insecure=port,invite
+directmedia=no
+nat=force_rport,comedia
+disallow=all
+allow=ulaw
+allow=alaw
+qualify=yes
+deny=0.0.0.0/0.0.0.0
+permit=10.77.60.1/255.255.255.255
+
+sendrpid=pai
+trustrpid=yes

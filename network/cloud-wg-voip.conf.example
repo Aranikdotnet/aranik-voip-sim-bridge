@@ -1,0 +1,10 @@
+# Copy to /etc/wireguard/wg-voip.conf on the cloud VPS (mode 0600).
+# Replace placeholder keys privately; never commit real keys.
+[Interface]
+Address = 10.77.60.1/24
+ListenPort = 51830
+PrivateKey = YOUR_CLOUD_WIREGUARD_PRIVATE_KEY
+
+[Peer]
+PublicKey = YOUR_GATEWAY_WIREGUARD_PUBLIC_KEY
+AllowedIPs = 10.77.60.2/32

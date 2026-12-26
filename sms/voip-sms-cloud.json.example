@@ -1,0 +1,11 @@
+{
+  "domain": "voip.yourdomain.com",
+  "gateway_token": "YOUR_SHARED_GATEWAY_TOKEN",
+  "ami_secret": "YOUR_AMI_SECRET",
+  "notification_routes": {
+    "2001": {
+      "destination": "pjsip:linphone-push/sip:YOUR_LINPHONE_USERNAME@sip.linphone.org:5061;transport=tls",
+      "to": "sip:YOUR_LINPHONE_USERNAME@sip.linphone.org"
+    }
+  }
+}

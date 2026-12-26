@@ -1,0 +1,12 @@
+[Unit]
+Description=Recover existing VoIP gateway services without interrupting calls
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/voip-gateway-ensure
+TimeoutStartSec=90
+UMask=0077

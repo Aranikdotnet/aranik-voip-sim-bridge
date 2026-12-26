@@ -1,0 +1,32 @@
+services:
+  sip:
+    build: .
+    image: aranik-voip-cloud-sip:latest
+    container_name: voip-cloud-sip
+    network_mode: host
+    restart: unless-stopped
+    mem_limit: 160m
+    memswap_limit: 224m
+    cpus: 0.40
+    pids_limit: 96
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    volumes:
+      - ./config:/etc/asterisk:ro
+    tmpfs:
+      - /run/asterisk:uid=10001,gid=10001,mode=0750,size=4m
+      - /var/log/asterisk:uid=10001,gid=10001,mode=0750,size=8m
+      - /var/spool/asterisk:uid=10001,gid=10001,mode=0750,size=8m
+      - /tmp:uid=10001,gid=10001,mode=1770,size=8m
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: '2'
+    healthcheck:
+      test: [CMD, /usr/sbin/asterisk, -rx, core show uptime]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

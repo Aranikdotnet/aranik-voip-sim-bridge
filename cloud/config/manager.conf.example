@@ -1,0 +1,9 @@
+; Copy to manager.conf and create manager-secrets.conf with a strong secret.
+; Keep bindaddr on loopback only; never expose AMI publicly.
+[general]
+enabled=yes
+webenabled=no
+bindaddr=127.0.0.1
+port=5038
+displayconnects=no
+#include manager-secrets.conf

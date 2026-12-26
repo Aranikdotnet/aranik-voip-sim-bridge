@@ -1,0 +1,14 @@
+; Copy to chan_mobile.conf and replace both Bluetooth MAC addresses.
+; Run `hciconfig -a` for the adapter MAC and `bluetoothctl devices` for the Android phone MAC.
+[general]
+interval=30
+
+[adapter]
+id=usb
+address=XX:XX:XX:XX:XX:XX
+
+[mobile_phone]
+address=XX:XX:XX:XX:XX:XX
+port=3
+context=from-mobile
+adapter=usb

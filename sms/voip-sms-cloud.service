@@ -1,0 +1,24 @@
+[Unit]
+Description=Private SIP and SIM SMS bridge
+After=docker.service wg-quick@wg-voip.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=voip-sms
+Group=voip-sms
+ExecStart=/usr/bin/python3 /opt/voip-sms/cloud.py
+Restart=on-failure
+RestartSec=10
+StateDirectory=voip-sms-cloud
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=80M
+CPUQuota=20%
+
+[Install]
+WantedBy=multi-user.target

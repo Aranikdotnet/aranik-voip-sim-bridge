@@ -1,0 +1,12 @@
+# Copy to /etc/wireguard/wg-voip.conf on the Linux gateway (mode 0600).
+# This tunnel is strictly between the home gateway and the cloud VPS (not the iPhone).
+[Interface]
+Address = 10.77.60.2/32
+ListenPort = 51831
+PrivateKey = YOUR_GATEWAY_WIREGUARD_PRIVATE_KEY
+
+[Peer]
+PublicKey = YOUR_CLOUD_WIREGUARD_PUBLIC_KEY
+Endpoint = YOUR_CLOUD_IP:51830
+AllowedIPs = 10.77.60.1/32
+PersistentKeepalive = 25

@@ -1,0 +1,11 @@
+[Unit]
+Description=Check existing VoIP gateway after boot and network recovery
+
+[Timer]
+OnBootSec=35
+OnUnitInactiveSec=30
+AccuracySec=2
+Unit=voip-gateway-ensure.service
+
+[Install]
+WantedBy=timers.target

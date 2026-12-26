@@ -1,0 +1,22 @@
+[Unit]
+Description=Private Android Bluetooth MAP SMS gateway
+After=docker.service wg-quick@wg-voip.service
+Requires=docker.service wg-quick@wg-voip.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/voip-sms/gateway.py
+Restart=on-failure
+RestartSec=10
+StateDirectory=voip-sms-gateway
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=160M
+CPUQuota=20%
+
+[Install]
+WantedBy=multi-user.target
